@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>วิเคราะห์การออกแบบการจัดกิจกรรมการเรียนรู้ + ออกแบบกิจกรรมขั้นที่ 5 ใหม่</title>
+  <meta name="description" content="ตารางวิเคราะห์แผนการจัดการเรียนรู้ 5 ขั้น เน้นความเชื่อมโยงระหว่างขั้น K-P-S-A เครื่องมือวัดประเมิน และออกแบบกิจกรรมขั้นที่ 5 ใหม่" />
+  <style>
+    :root{
+      --bg1:#1a0307;
+      --bg2:#2a0610;
+      --bg3:#3b0717;
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.12);
+
+      --ink:#fff6f8;
+      --muted:#ffd9df;
+
+      --ruby:#ff2a5a;
+      --ruby2:#ff5a2a;
+      --gold:#ffd24d;
+
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --radius: 22px;
+      --radius2: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", Arial, sans-serif;
+      color:var(--ink);
+      line-height:1.65;
+      background:
+        radial-gradient(1200px 800px at 12% 20%, rgba(255,42,90,.18), transparent 55%),
+        radial-gradient(1000px 700px at 88% 18%, rgba(255,210,77,.10), transparent 58%),
+        radial-gradient(900px 650px at 60% 88%, rgba(255,90,42,.12), transparent 60%),
+        linear-gradient(145deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .sheen{
+      position:fixed; inset:-40vh -30vw;
+      background: conic-gradient(from 210deg,
+        rgba(255,42,90,.00),
+        rgba(255,42,90,.14),
+        rgba(255,210,77,.10),
+        rgba(255,90,42,.10),
+        rgba(255,42,90,.12),
+        rgba(255,42,90,.00)
+      );
+      filter: blur(42px);
+      opacity:.85;
+      pointer-events:none;
+      animation: drift 16s ease-in-out infinite alternate;
+      mix-blend-mode: screen;
+    }
+    @keyframes drift{
+      0%{ transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1.02);}
+      100%{ transform: translate3d(2%, 1%, 0) rotate(9deg) scale(1.06);}
+    }
+
+    .wrap{ max-width: 1180px; margin: 0 auto; padding: 18px; }
+
+    .paperhead{
+      margin-top: 12px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 12px 35px rgba(0,0,0,.28);
+      backdrop-filter: blur(10px);
+    }
+    .paperhead .t{
+      color:#ff3b3b;
+      font-weight: 950;
+      font-size: clamp(16px, 2.1vw, 24px);
+      line-height: 1.35;
+      text-shadow: 0 6px 18px rgba(0,0,0,.55);
+    }
+
+    .topbar{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-top: 14px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--stroke);
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+      font-weight: 900;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: var(--ruby);
+      box-shadow: 0 0 18px rgba(255,42,90,.35);
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      text-decoration:none;
+      color:var(--ink);
+      background: linear-gradient(135deg, rgba(255,42,90,.22), rgba(255,210,77,.10));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+      font-weight: 900;
+      letter-spacing:.2px;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 16px 45px rgba(0,0,0,.34); }
+    .btn:active{ transform: translateY(0px); }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-weight:850;
+      font-size: 13px;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    .hero{
+      margin-top: 14px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(850px 260px at 10% 0%, rgba(255,42,90,.20), transparent 55%),
+        radial-gradient(700px 240px at 90% 10%, rgba(255,210,77,.12), transparent 55%);
+      pointer-events:none;
+    }
+    .hero .inner{ padding: 22px 20px 18px; position:relative; }
+    h1{
+      margin:0;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height:1.12;
+      letter-spacing:.2px;
+      text-shadow: 0 8px 26px rgba(0,0,0,.55);
+    }
+    .sub{
+      margin: 10px 0 0;
+      font-size: clamp(16px, 2.0vw, 20px);
+      color: var(--muted);
+      font-weight: 750;
+    }
+    .pillrow{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 12px; }
+    .pill{
+      font-weight: 900;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,42,90,.14);
+      border:1px solid rgba(255,42,90,.20);
+      color: #fff2f5;
+    }
+    .pill.alt{ background: rgba(255,210,77,.12); border-color: rgba(255,210,77,.18); color:#fff5d2; }
+    .pill.neu{ background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color:#ffeef1; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+    .card{
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      padding: 18px;
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: clamp(20px, 2.4vw, 30px);
+      line-height: 1.2;
+    }
+    .card p, .card li{
+      font-size: clamp(16px, 1.7vw, 18px);
+      color: var(--ink);
+    }
+    .muted{ color: var(--muted); font-weight: 750; }
+
+    .tableWrap{ margin-top: 12px; overflow:auto; border-radius: 16px; border:1px solid rgba(255,255,255,.14); }
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      background: rgba(0,0,0,.16);
+    }
+    th, td{
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      vertical-align: top;
+      font-size: 16px;
+    }
+    th{
+      position: sticky;
+      top: 0;
+      background: rgba(26,3,7,.92);
+      color: #ffeef1;
+      font-weight: 950;
+      letter-spacing:.2px;
+      z-index: 1;
+    }
+    td{ color:#fff6f8; }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size: 13px; font-weight: 950;
+      border-radius: 999px;
+      padding: 6px 10px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      color:#ffeef1;
+      margin: 2px 6px 6px 0;
+      white-space: nowrap;
+    }
+    .tag.r{ background: rgba(255,42,90,.14); border-color: rgba(255,42,90,.20); }
+    .tag.g{ background: rgba(255,210,77,.12); border-color: rgba(255,210,77,.18); color:#fff5d2; }
+    .tag.b{ background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+
+    details{
+      border-radius: var(--radius2);
+      background: rgba(0,0,0,.16);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight: 950;
+      font-size: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      outline: none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .chev{
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,42,90,.12);
+      flex: 0 0 auto;
+    }
+    details[open] .chev{ background: rgba(255,210,77,.12); }
+
+    .rubric{
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      min-width: 700px;
+      background: rgba(0,0,0,.12);
+      border-radius: 14px;
+      overflow:hidden;
+    }
+    .rubric th, .rubric td{
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      padding: 10px 10px;
+      font-size: 15px;
+    }
+    .rubric th{
+      background: rgba(255,42,90,.12);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .callout{
+      margin-top: 12px;
+      border-radius: var(--radius2);
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(255,42,90,.16), rgba(255,210,77,.10));
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .callout h3{
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 950;
+    }
+    .small{ font-size: 15px; color: var(--muted); font-weight: 750; }
+
+    .footer{
+      margin: 20px 0 28px;
+    }
+    .center{ text-align:center; }
+    .fine{ font-size: 13px; color: rgba(255,246,248,.78); margin-top: 10px; }
+
+    .bigbtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration:none;
+      color: var(--ink);
+      background: linear-gradient(135deg, rgba(255,42,90,.26), rgba(255,210,77,.12));
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 16px 48px rgba(0,0,0,.34);
+      backdrop-filter: blur(12px);
+      font-weight: 950;
+      letter-spacing:.2px;
+      font-size: 18px;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .bigbtn:hover{ transform: translateY(-1px); box-shadow: 0 20px 58px rgba(0,0,0,.40); }
+  </style>
+</head>
+<body>
+  <div class="sheen" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="paperhead">
+      <div class="t">
+        วิเคราะห์การออกแบบการจัดกิจกรรมการเรียนรู้ และออกแบบกิจกรรมขั้นที่ 5 ใหม่<br/>
+        โดย นาย ศศิพันธุ์ หิรัญวงศ์ รุ่นที่ 35<br/>
+        รหัส 51751604201
+      </div>
+    </div>
+
+    <div class="topbar">
+      <div class="badge" title="งานชิ้นที่ 2: วิเคราะห์การออกแบบกิจกรรมและการประเมิน">
+        <span class="dot"></span>
+        <span>งานชิ้นที่ 2 • วิเคราะห์ความเชื่อมโยง + เครื่องมือประเมิน (K–P–S–A) + Step 5 ใหม่</span>
+      </div>
+      <a class="btn" href="#details">
+        ไปที่ “รายละเอียดและข้อมูลประกอบ”
+        <span class="kbd">▼</span>
+      </a>
+    </div>
+
+    <section class="hero">
+      <div class="inner">
+        <h1>📌 ตารางวิเคราะห์แผนการจัดการเรียนรู้ (5 ขั้น)<br><span style="color:var(--gold)">เน้นความเชื่อมโยงระหว่างขั้น + การประเมิน K–P–S–A + ออกแบบ Step 5 ใหม่</span></h1>
+        <p class="sub">
+          โครงสร้างการเรียนรู้ถูกออกแบบให้ “ผลผลิตของแต่ละขั้น” เป็นตัวขับเคลื่อนเข้าสู่ขั้นถัดไป (ไม่ใช่กิจกรรมแยกส่วน)
+          พร้อมกำหนดเครื่องมือวัดประเมินที่เหมาะสมในแต่ละขั้น ทั้งด้านความรู้ กระบวนการ ทักษะ และเจตคติ
+        </p>
+        <div class="pillrow">
+          <span class="pill">จุดเน้น: Linkage ระหว่างขั้น 1→5</span>
+          <span class="pill alt">ประเมิน: K • P • S • A</span>
+          <span class="pill.neu">Step 5: ออกแบบใหม่ให้ “ว้าว” และใช้ได้จริง</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-label="ตารางวิเคราะห์แผนการจัดการเรียนรู้">
+        <h2>✅ ตารางวิเคราะห์ (Master Table)</h2>
+        <p class="muted">
+          อ่านแบบเร็ว: <span class="tag r">ผลผลิตขั้นก่อน</span> → <span class="tag g">นำไปใช้ขั้นถัดไป</span> → <span class="tag b">เครื่องมือประเมิน</span>
+        </p>
+
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ขั้น / ชื่อขั้น</th>
+                <th>กิจกรรมหลัก (สรุป)</th>
+                <th>ความเชื่อมโยง (Linkage) ขั้นนี้ → ขั้นถัดไป</th>
+                <th>วิเคราะห์ K–P–S–A (สิ่งที่วัด)</th>
+                <th>เครื่องมือประเมิน (Assessment Tools)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>ขั้นที่ 1</b><br>Learning to Question<br><span class="muted">การเรียนรู้เพื่อคำถาม</span></td>
+                <td>
+                  เกม/สถานการณ์กระตุ้นความสนใจ → ให้ผู้เรียนตั้งคำถามเกี่ยวกับเรื่องที่จะเรียน
+                  <div style="margin-top:8px"><span class="tag r">ผลผลิต: คำถาม + ใบภารกิจ/ตั๋ว</span></div>
+                </td>
+                <td>
+                  <b>คำถาม + ตั๋วภารกิจ</b> ใช้เป็น “โจทย์สืบค้น” และ “บัตรผ่านทัวร์/แหล่งเรียนรู้” ในขั้นที่ 2
+                  <div style="margin-top:8px" class="muted">จาก “สงสัย” → ไปสู่ “ค้นหาคำตอบ”</div>
+                </td>
+                <td>
+                  <b>K</b>: เชื่อมโยงความรู้เดิม/ความเข้าใจเบื้องต้น<br>
+                  <b>P</b>: ตั้งคำถามจากสถานการณ์<br>
+                  <b>S</b>: อภิปราย/สื่อสารในทีม<br>
+                  <b>A</b>: ใฝ่รู้ เคารพกติกา
+                </td>
+                <td>
+                  • Checklist สังเกตพฤติกรรม<br>
+                  • Question Card/Exit mini-card
+                </td>
+              </tr>
+
+              <tr>
+                <td><b>ขั้นที่ 2</b><br>Learning to Search<br><span class="muted">การเรียนรู้เพื่อสืบค้น</span></td>
+                <td>
+                  สืบค้น/รวบรวมข้อมูลจากแหล่งเรียนรู้ (บทความ/คลิป/อินโฟกราฟิก) แล้วจัดหมวดหมู่
+                  <div style="margin-top:8px"><span class="tag r">ผลผลิต: ข้อมูล/หลักฐานสืบค้น</span></div>
+                </td>
+                <td>
+                  <b>ข้อมูลที่สืบค้น</b> เป็น “วัตถุดิบ” สำหรับการสังเคราะห์/สร้างองค์ความรู้ร่วมกันในขั้นที่ 3
+                  <div style="margin-top:8px" class="muted">จาก “ข้อมูล” → ไปสู่ “ความเข้าใจเชิงลึก”</div>
+                </td>
+                <td>
+                  <b>K</b>: เข้าใจสาระจากแหล่งข้อมูล<br>
+                  <b>P</b>: คัดเลือก-วิเคราะห์-จัดหมวด<br>
+                  <b>S</b>: ใช้เครื่องมือดิจิทัล/บันทึกหลักฐาน<br>
+                  <b>A</b>: รับผิดชอบต่องานและแหล่งอ้างอิง
+                </td>
+                <td>
+                  • Rubric การสืบค้นและรวบรวมข้อมูล<br>
+                  • ใบงานตารางจัดหมวด + ตรวจอ้างอิง
+                </td>
+              </tr>
+
+              <tr>
+                <td><b>ขั้นที่ 3</b><br>Learning to Construct<br><span class="muted">การสร้างองค์ความรู้</span></td>
+                <td>
+                  รวมกลุ่มผู้เชี่ยวชาญ → แลกเปลี่ยน ตรวจสอบ และสังเคราะห์เป็นชิ้นงาน/สรุปสาระ
+                  <div style="margin-top:8px"><span class="tag r">ผลผลิต: ชิ้นงาน/สคริปต์สอนเพื่อน</span></div>
+                </td>
+                <td>
+                  <b>ชิ้นงาน + สคริปต์</b> ใช้เป็นสื่อ “สอนกลับ (Teach-back)” ในขั้นที่ 4
+                  <div style="margin-top:8px" class="muted">จาก “สร้างความรู้” → ไปสู่ “สื่อสารความรู้”</div>
+                </td>
+                <td>
+                  <b>K</b>: อธิบายสาระได้ถูกต้อง<br>
+                  <b>P</b>: สังเคราะห์/เชื่อมโยงเหตุผล<br>
+                  <b>S</b>: ผลิตสื่อ/ทำงานร่วมกัน<br>
+                  <b>A</b>: รับฟังความคิดเห็น เห็นคุณค่าทีม
+                </td>
+                <td>
+                  • Rubric ชิ้นงานสร้างองค์ความรู้<br>
+                  • Peer check (คู่ตรวจ)
+                </td>
+              </tr>
+
+              <tr>
+                <td><b>ขั้นที่ 4</b><br>Learning to Communicate<br><span class="muted">การสื่อสารความรู้</span></td>
+                <td>
+                  ผู้เชี่ยวชาญกลับสอนในกลุ่มบ้าน → ใช้สื่อ + ยกตัวอย่าง + Q&A ตรวจความเข้าใจ
+                  <div style="margin-top:8px"><span class="tag r">ผลผลิต: หลักฐานการสอน + คะแนน/ข้อเสนอแนะ</span></div>
+                </td>
+                <td>
+                  <b>ผู้เรียนที่อธิบายได้ชัด</b> ได้บทบาท “ครูจิ๋ว/ผู้นำสถานี” ในกิจกรรม Step 5 (ภารกิจจริง)
+                  <div style="margin-top:8px" class="muted">จาก “สื่อสารในห้อง” → ไปสู่ “ใช้ความรู้เพื่อผู้อื่น”</div>
+                </td>
+                <td>
+                  <b>K</b>: ถ่ายทอดความรู้ได้ถูกต้อง<br>
+                  <b>P</b>: อธิบายเหตุผล/ตอบคำถาม<br>
+                  <b>S</b>: การพูด การสื่อสารเป็นระบบ<br>
+                  <b>A</b>: เคารพผู้อื่น/ให้ฟีดแบ็กเหมาะสม
+                </td>
+                <td>
+                  • Rubric การสื่อสาร (Teach-back)<br>
+                  • Peer assessment
+                </td>
+              </tr>
+
+              <tr>
+                <td><b>ขั้นที่ 5</b><br>Learning to Serve<br><span class="muted">การใช้ความรู้เพื่อผู้อื่น</span></td>
+                <td>
+                  <b>กิจกรรมใหม่ (Redesign):</b> Micro-teaching + QR Station + Badge (สอนจริง-มีหลักฐาน-มีแรงจูงใจ)
+                  <div style="margin-top:8px"><span class="tag g">เป้าหมาย: เกิดการนำไปใช้จริง (Transfer)</span></div>
+                </td>
+                <td>
+                  สร้าง “ผลกระทบ” จากการเรียนรู้: ผู้เรียนใช้ความรู้เพื่อช่วยเพื่อน/ห้องอื่น → สะท้อนคิดและปรับปรุงตนเอง
+                  <div style="margin-top:8px" class="muted">จาก “รู้และอธิบายได้” → ไปสู่ “ทำให้คนอื่นเข้าใจ/ใช้ได้จริง”</div>
+                </td>
+                <td>
+                  <b>K</b>: สรุปสาระได้ครบและถูกต้อง<br>
+                  <b>P</b>: วางแผนสอน/แก้ปัญหาเฉพาะหน้า<br>
+                  <b>S</b>: สื่อสารต่อสาธารณะ/ผลิตสื่อ/คุมเวลา<br>
+                  <b>A</b>: จิตอาสา รับผิดชอบต่อผู้รับบริการ
+                </td>
+                <td>
+                  • Rubric Micro-teaching (Performance)<br>
+                  • แบบประเมินผู้รับบริการ + Reflection 3-2-1
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <h3>💡 สรุป “ความเชื่อมโยง” แบบย่อ</h3>
+          <div class="small">
+            ขั้นที่ 1 สร้างคำถามและแรงจูงใจ → ขั้นที่ 2 สืบค้นเพื่อหาคำตอบ → ขั้นที่ 3 สังเคราะห์เป็นองค์ความรู้ →
+            ขั้นที่ 4 ถ่ายทอด/ตรวจความเข้าใจ → ขั้นที่ 5 ภารกิจจริง (สอนจริง + QR หลักฐาน + Badge) เพื่อเกิดการนำไปใช้จริง
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" aria-label="ออกแบบกิจกรรมขั้นที่ 5 ใหม่">
+        <h2>🔥 Step 5 (Redesign) — กิจกรรมที่ออกแบบใหม่</h2>
+
+        <div class="callout" style="margin-top:10px">
+          <h3>ชื่อกิจกรรม (Official)</h3>
+          <p style="margin:8px 0 0;font-size:18px">
+            <b>ภารกิจครูจิ๋วสระอัว: สอนจริง–มี QR–รับแบดจ์</b><br>
+            <span class="muted"><i>(ออกแบบโดย Teacher Nui Sasipandh)</i></span>
+          </p>
+          <p style="margin:10px 0 0;font-size:17px">
+            <b>Micro-Teacher Mission: Teach with QR &amp; Earn a Badge</b><br>
+            <span class="muted"><i>Designed by Teacher Nui Sasipandh</i></span>
+          </p>
+        </div>
+
+        <details open>
+          <summary>🧩 แนวคิดกิจกรรม (Key Idea) <span class="chev">+</span></summary>
+          <ul style="margin:10px 0 0 20px">
+            <li><b>Micro-teaching</b>: ผู้เรียนสอนจริงแบบสั้น (2–3 นาที/หัวข้อ)</li>
+            <li><b>QR Station</b>: มีหลักฐาน/สื่อดิจิทัลประกอบ (สไลด์ 1 หน้า/โปสเตอร์/เสียงอ่าน)</li>
+            <li><b>Badge</b>: แรงจูงใจเชิงบวก (สะสมแต้ม-รับตรา/เกียรติบัตรย่อย)</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>🧭 ขั้นตอนย่อยของ Step 5 (15–25 นาที) <span class="chev">+</span></summary>
+          <ol style="margin:10px 0 0 20px">
+            <li>ตั้ง <b>สถานีบริการความรู้</b> 3–5 สถานี</li>
+            <li>แต่ละทีมทำ <b>การ์ดสอน 1 ใบ</b>: ความหมาย + ตัวอย่าง + ข้อควรระวัง</li>
+            <li>สร้าง <b>QR 1 อัน</b> ลิงก์ไปสื่อประกอบ (สไลด์/ภาพ/เสียงอ่าน/แบบทดสอบย่อย)</li>
+            <li>เปิดรอบ “ผู้รับบริการ” หมุนเวียนสถานีละ 2–3 นาที</li>
+            <li>ผู้รับบริการให้คะแนน/ข้อเสนอแนะ → ทีมสะสมแต้ม</li>
+            <li>มอบ <b>Badge</b> + สรุปสะท้อนคิด (Reflection 3-2-1)</li>
+          </ol>
+        </details>
+
+        <div class="callout">
+          <h3>🔎 แผนการประเมินใน Step 5 (K–P–S–A)</h3>
+          <ul style="margin:10px 0 0 20px">
+            <li><b>K</b>: แบบทดสอบสั้น/คำถามตรวจความเข้าใจ</li>
+            <li><b>P</b>: Rubric การออกแบบสถานี/การวางแผนสอน</li>
+            <li><b>S</b>: Rubric Micro-teaching (พูดชัด ใช้สื่อ คุมเวลา)</li>
+            <li><b>A</b>: แบบสังเกตจิตอาสา + Reflection 3-2-1</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" aria-label="เครื่องมือวัดและประเมินผล">
+      <h2>🧾 เครื่องมือวัดและประเมินผล (อ่านง่าย พร้อมใช้)</h2>
+      <p class="muted">เครื่องมือถูกออกแบบให้เหมาะกับธรรมชาติของแต่ละขั้น (พฤติกรรม/กระบวนการ/ชิ้นงาน/การสื่อสาร/ภารกิจจริง)</p>
+
+      <details open>
+        <summary>ขั้นที่ 1 — แบบสังเกตพฤติกรรมการมีส่วนร่วม (Checklist) <span class="chev">+</span></summary>
+        <div class="tableWrap" style="margin-top:10px; border-radius:14px">
+          <table class="rubric">
+            <thead>
+              <tr>
+                <th>รายการประเมิน</th>
+                <th>ดีมาก (4)</th>
+                <th>ดี (3)</th>
+                <th>พอใช้ (2)</th>
+                <th>ควรปรับปรุง (1)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>มีส่วนร่วมในกิจกรรม</td><td>สม่ำเสมอและกระตือรือร้น</td><td>ร่วมเป็นส่วนใหญ่</td><td>ร่วมเป็นบางครั้ง</td><td>ไม่ค่อยร่วม/หลีกเลี่ยง</td></tr>
+              <tr><td>กล้าแสดงความคิดเห็น/ตั้งคำถาม</td><td>กล้าแสดงออกชัดเจน</td><td>แสดงออกบางครั้ง</td><td>น้อยมาก</td><td>ไม่แสดงออก</td></tr>
+              <tr><td>ทำงานร่วมกับเพื่อนได้</td><td>ช่วยทีมและรับฟัง</td><td>ร่วมมือได้ดี</td><td>ร่วมมือได้บ้าง</td><td>ขัดแย้ง/ไม่ร่วมมือ</td></tr>
+              <tr><td>เคารพกติกาและมารยาท</td><td>เคารพสม่ำเสมอ</td><td>เคารพเป็นส่วนใหญ่</td><td>หลุดบ้าง</td><td>ไม่เคารพกติกา</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <h3>แบบบันทึกคำถาม (Question Card)</h3>
+          <div class="small">ให้ผู้เรียนเขียน 2 ข้อ: (1) วันนี้ฉันสงสัยอะไร? (2) ฉันคิดว่าคำตอบน่าจะเป็นอย่างไร?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>ขั้นที่ 2 — Rubric การสืบค้นและรวบรวมข้อมูล <span class="chev">+</span></summary>
+        <div class="tableWrap" style="margin-top:10px; border-radius:14px">
+          <table class="rubric">
+            <thead>
+              <tr><th>เกณฑ์</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ความถูกต้องและความน่าเชื่อถือของข้อมูล</td><td>ถูกต้อง/แหล่งเชื่อถือสูง</td><td>ถูกต้องส่วนใหญ่</td><td>มีคลาดเคลื่อนบางส่วน</td><td>คลาดเคลื่อนมาก/ไม่น่าเชื่อถือ</td></tr>
+              <tr><td>ความหลากหลายของแหล่งข้อมูล</td><td>หลากหลาย ≥ 3 แหล่ง</td><td>2–3 แหล่ง</td><td>1–2 แหล่ง</td><td>แหล่งเดียว/ไม่ชัดเจน</td></tr>
+              <tr><td>การจัดหมวดหมู่และสรุปสาระ</td><td>จัดหมวดชัด + สรุปครบ</td><td>ค่อนข้างชัด</td><td>ยังสับสนบางส่วน</td><td>ไม่จัดหมวด/สรุปไม่ได้</td></tr>
+              <tr><td>การอ้างอิง/หลักฐานสืบค้น</td><td>มีหลักฐานครบ</td><td>มีบางส่วน</td><td>น้อย</td><td>ไม่มี</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>ขั้นที่ 3 — Rubric ชิ้นงานสร้างองค์ความรู้ <span class="chev">+</span></summary>
+        <div class="tableWrap" style="margin-top:10px; border-radius:14px">
+          <table class="rubric">
+            <thead>
+              <tr><th>เกณฑ์</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ความถูกต้องของเนื้อหา</td><td>ถูกต้องครบและชัดเจน</td><td>ถูกต้องเป็นส่วนใหญ่</td><td>มีผิด/ตกหล่น</td><td>ผิดมาก/ไม่สอดคล้อง</td></tr>
+              <tr><td>ความชัดเจนในการสรุป</td><td>เข้าใจง่ายเป็นระบบ</td><td>เข้าใจได้</td><td>ยังไม่ชัดบางส่วน</td><td>สับสน/อ่านไม่รู้เรื่อง</td></tr>
+              <tr><td>ความคิดสร้างสรรค์/รูปแบบสื่อ</td><td>โดดเด่น เหมาะกับผู้เรียน</td><td>เหมาะสม</td><td>ธรรมดา</td><td>ขาดความเหมาะสม</td></tr>
+              <tr><td>การทำงานร่วมกัน</td><td>แบ่งบทบาทชัด ช่วยกันจริง</td><td>ร่วมมือดี</td><td>ร่วมมือได้บ้าง</td><td>ทำแยก/ไม่ร่วมมือ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <h3>Peer Check (คู่ตรวจ)</h3>
+          <div class="small">ให้เพื่อนต่างทีมตรวจ: (1) เนื้อหาถูกไหม? (2) อธิบายแล้วเข้าใจไหม? แล้วให้ข้อเสนอแนะ 1 ข้อ</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>ขั้นที่ 4 — Rubric การสื่อสาร (Teach-back) <span class="chev">+</span></summary>
+        <div class="tableWrap" style="margin-top:10px; border-radius:14px">
+          <table class="rubric">
+            <thead>
+              <tr><th>เกณฑ์</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>อธิบายเข้าใจง่าย</td><td>ชัดเจนมาก มีลำดับ</td><td>ค่อนข้างชัด</td><td>ยังไม่เป็นระบบ</td><td>ไม่ชัดเจน</td></tr>
+              <tr><td>ยกตัวอย่าง/เชื่อมชีวิตจริง</td><td>เหมาะสมและหลากหลาย</td><td>มีตัวอย่าง</td><td>ตัวอย่างน้อย</td><td>ไม่มีตัวอย่าง</td></tr>
+              <tr><td>ตอบคำถาม/ให้เหตุผล</td><td>ตอบได้ดี มีเหตุผล</td><td>ตอบได้ส่วนใหญ่</td><td>ตอบได้บางข้อ</td><td>ตอบไม่ได้</td></tr>
+              <tr><td>มารยาทการสื่อสาร</td><td>ให้เกียรติ รับฟัง</td><td>โดยรวมดี</td><td>หลุดบ้าง</td><td>ไม่เหมาะสม</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>ขั้นที่ 5 (ใหม่) — Rubric Micro-Teaching / ครูจิ๋ว (Performance) <span class="chev">+</span></summary>
+        <div class="callout">
+          <h3>ชื่อกิจกรรม Step 5</h3>
+          <p style="margin:8px 0 0;font-size:18px">
+            <b>ภารกิจครูจิ๋วสระอัว: สอนจริง–มี QR–รับแบดจ์</b> <span class="muted"><i>(ออกแบบโดย Teacher Nui Sasipandh)</i></span><br>
+            <b>Micro-Teacher Mission: Teach with QR &amp; Earn a Badge</b> <span class="muted"><i>Designed by Teacher Nui Sasipandh</i></span>
+          </p>
+        </div>
+        <div class="tableWrap" style="margin-top:10px; border-radius:14px">
+          <table class="rubric">
+            <thead>
+              <tr><th>เกณฑ์</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ความถูกต้องของเนื้อหา (K)</td><td>ถูกต้องครบ ไม่มีคลาดเคลื่อน</td><td>ถูกต้องส่วนใหญ่</td><td>มีผิด/ตกหล่น</td><td>คลาดเคลื่อนมาก</td></tr>
+              <tr><td>การออกแบบสถานี/กิจกรรม (P)</td><td>ลำดับชัด น่าสนใจ ตรวจความเข้าใจได้</td><td>ค่อนข้างชัด</td><td>ยังไม่ชัดบางส่วน</td><td>ไม่เป็นระบบ</td></tr>
+              <tr><td>ทักษะการสอนและการสื่อสาร (S)</td><td>พูดชัด ใช้สื่อดี ดึงผู้เรียนร่วม</td><td>สื่อสารดี</td><td>พอใช้</td><td>สื่อสารไม่ชัด</td></tr>
+              <tr><td>การบริหารเวลา (S)</td><td>ตรงเวลา คุมกิจกรรมได้</td><td>คลาดเคลื่อนเล็กน้อย</td><td>คลาดเคลื่อนมาก</td><td>คุมเวลาไม่ได้</td></tr>
+              <tr><td>เจตคติและความเป็นผู้นำ (A)</td><td>จิตอาสา ให้กำลังใจ รับฟัง</td><td>โดยรวมดี</td><td>หลุดบ้าง</td><td>ไม่เหมาะสม</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details style="margin-top:12px">
+          <summary>แบบประเมินผู้รับบริการ (สั้น ๆ) <span class="chev">+</span></summary>
+          <ul style="margin:10px 0 0 20px">
+            <li>1) วันนี้ฉันเข้าใจมากขึ้นแค่ไหน (1–5)</li>
+            <li>2) อธิบายชัดเจนไหม (1–5)</li>
+            <li>3) 1 สิ่งที่ได้เรียนรู้</li>
+            <li>4) 1 ข้อเสนอแนะ</li>
+          </ul>
+        </details>
+
+        <details style="margin-top:12px">
+          <summary>Reflection 3-2-1 <span class="chev">+</span></summary>
+          <ul style="margin:10px 0 0 20px">
+            <li><b>3</b> สิ่งที่ได้เรียนรู้วันนี้</li>
+            <li><b>2</b> สิ่งที่จะนำไปใช้จริง</li>
+            <li><b>1</b> สิ่งที่อยากพัฒนาเพิ่มเติม</li>
+          </ul>
+        </details>
+      </details>
+    </section>
+
+    <section class="card footer" id="details" aria-label="รายละเอียดและข้อมูลประกอบ">
+      <h2>📚 รายละเอียดและข้อมูลประกอบ</h2>
+      <p class="muted" style="margin-top:6px">
+        ปุ่มด้านล่างฝังลิงก์โฟลเดอร์เอกสารประกอบสำหรับใช้อ่านเพิ่มเติม/อ้างอิง/แนบหลักฐานการจัดกิจกรรม
+      </p>
+      <div class="center" style="margin-top:14px">
+        <a class="bigbtn" href="https://drive.google.com/drive/folders/1_IjUcGpPc3xIiRU9RNcK1yH6JaQ3hL27" target="_blank" rel="noopener">
+          🔍 เปิดโฟลเดอร์ “รายละเอียดและข้อมูลประกอบ”
+          <span class="kbd">↗</span>
+        </a>
+        <div class="fine">แนะนำ: เปิดด้วย Chrome เพื่อการแสดงผลดีที่สุด</div>
+      </div>
+    </section>
+
+    <div class="center fine" style="padding-bottom: 20px;">
+      โทนสีแดงทับทิมเข้ม (Ruby) • ตัวอักษรใหญ่ • Contrast สูงเพื่อให้อ่านง่าย
+    </div>
+  </div>
+</body>
+</html>
